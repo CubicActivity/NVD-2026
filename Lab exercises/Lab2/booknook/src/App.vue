@@ -1,103 +1,118 @@
+<!--Booknook -->
+
 <script>
 export default {
+
   data() {
     return {
-      appName: 'BookNook',
+      appName: 'Biblioteka.MK',
+      books: [
+        { id: 1, title: 'Dune', author: 'Frank Herbert', status: 'read' },
+        { id: 2, title: 'The Hobbit', author: 'J.R.R. Tolkien', status: 'reading' },
+        { id:69, title: 'amongus', author: 'majkati', status: 'sus' }
+
+      ],
       newTitle: '',
       newAuthor: '',
-      books: [
-        { id: 'OL893414W', title: 'Dune', author: 'Frank Herbert', status: 'read' },
-        { id: 'OL27482W', title: 'The Hobbit', author: 'J.R.R. Tolkien', status: 'reading' },
-        { id: 'OL1168083W', title: 'Nineteen Eighty-Four', author: 'George Orwell', status: 'want' },
-      ],
     }
   },
-  methods: {
-    addBook() {
-      const title = this.newTitle.trim()
-      if (!title) return
 
-      this.books.push({
-        id: crypto.randomUUID(),
-        title,
-        author: this.newAuthor.trim() || 'Unknown author',
-        status: 'want',
-      })
-      this.newTitle = ''
-      this.newAuthor = ''
+  methods: {
+
+    fillDune(){
+      this.newTitle = 'Dune'
+      this.newAuthor = 'Dune authors'
     },
-    toggleRead(book) {
-      book.status = book.status === 'read' ? 'want' : 'read'
+
+    addBook() {
+      if(this.newTitle.trim().length > 0 && this.newAuthor.trim().length > 0) {
+        this.books.push({
+          id: Date.now(),
+          title: this.newTitle,
+          author: this.newAuthor,
+          status: 'want',
+        })
+        // clears the title and author input fields
+        this.newTitle = ''
+        this.newAuthor = ''
+      }else alert("Enter title and author!")
     },
-    removeBook(id) {
-      this.books = this.books.filter((book) => book.id !== id)
+
+    removeBook(id){
+      this.books = this.books.filter(book => book.id !== id)
     },
-  },
+
+    toggleRead(book){
+      if(book.status === 'read') book.status = 'want'
+      else book.status = 'read'
+    }
+
+  }
 }
 </script>
 
 <template>
-  <header>
-    <h1>{{ appName }}</h1>
-    <p class="muted">You have {{ books.length }} books on your shelf.</p>
-  </header>
+  <h1>{{ appName }}</h1>
+  <p>You have {{ books.length }} books on your shelf.</p>
 
-  <form class="add-form" @submit.prevent="addBook">
-    <input v-model="newTitle" placeholder="Title" />
-    <input v-model="newAuthor" placeholder="Author" />
-    <button type="submit">Add book</button>
-  </form>
-  <p v-show="newTitle" class="muted">Press Enter to add “{{ newTitle }}”</p>
+  <!--  <h1>{{books.map(b => b.title)}}</h1>-->
+<!--  <ol>-->
+<!--    <li v-for="book in books" :key="book.id">-->
+<!--      {{ book.title }}-->
+<!--    </li>-->
+<!--  </ol>-->
 
-  <p v-if="books.length === 0" class="muted">Your shelf is empty. Add your first book above.</p>
-  <ul v-else class="book-list">
-    <li v-for="book in books" :key="book.id" :class="{ read: book.status === 'read' }">
-      <div>
-        <strong>{{ book.title }}</strong>
-        <span class="muted"> by {{ book.author }}</span>
-      </div>
-      <div class="actions">
-        <button @click="toggleRead(book)">
-          {{ book.status === 'read' ? 'Mark unread' : 'Mark read' }}
-        </button>
-        <button @click="removeBook(book.id)">Remove</button>
-      </div>
+  <h2>My books:</h2>
+
+  <p v-if="books.length === 0">Your shelf is empty!</p>
+  <ul v-else>
+<!-- v-for is a loop, :key sets unique identity, :class add class read if book status is 'read' -->
+
+    <li v-for="book in books" :key="book.id" :class="{read: book.status === 'read' }">
+        <p>
+          "{{book.title}}" written by {{book.author}}
+          <button @click="toggleRead(book)" class="toggle-btn" >
+            {{ book.status === 'read' ? 'Mark unread' : 'Mark read' }}
+          </button>
+          <button @click="removeBook(book.id)" class="remove-btn">
+            Remove
+          </button>
+        </p>
     </li>
   </ul>
+
+<!--  v-model="varName" basically syncs input changes to script variable defined in script data -->
+  <input v-model="newTitle" placeholder="Title" />
+  <input v-model="newAuthor" placeholder="Author" />
+
+<!--  <button @click="newTitle = 'Dune'">Fill in Dune</button>-->
+  <button @click="newTitle = 'Dune'; newAuthor = 'sussy' ">Fill in Dune btn</button>
+  <button @click="fillDune">Fill in Dune methods</button>
+
+<!--  Basically prints out the inputed title & author-->
+  <p>Preview: {{ newTitle }} by {{ newAuthor}}</p>
+  <button @click="addBook">Add book</button>
+
+
 </template>
 
+<!--scoped is used so its only used in this file and not every component-->
 <style scoped>
-.add-form {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-
-.add-form input {
-  flex: 1;
-}
-
-.book-list {
-  list-style: none;
-  padding: 0;
-}
-
-.book-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.read strong {
+.read {
   text-decoration: line-through;
-  color: var(--muted);
+  color: gray;
 }
+
+button {
+  margin-left: 10px;
+}
+
+.remove-btn{
+  background-color: indianred;
+}
+
+.toggle-btn{
+  background-color: cornflowerblue;
+}
+
 </style>
