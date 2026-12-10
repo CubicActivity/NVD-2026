@@ -73,6 +73,7 @@ export default {
           "{{book.title}}" written by {{book.author}}
           <button @click="toggleRead(book)" class="toggle-btn" >
             {{ book.status === 'read' ? 'Mark unread' : 'Mark read' }}
+<!-- you can also do nested inline ifs {{ book.status === 'read' ? 'Mark want' : book.status === 'want' ? 'Mark read' : Mark want }} -->
           </button>
           <button @click="removeBook(book.id)" class="remove-btn">
             Remove
