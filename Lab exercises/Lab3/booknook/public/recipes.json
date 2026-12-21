@@ -1,0 +1,7 @@
+[
+  { "id": 1, "title": "Tavce gravce", "author": "Baba", "status": "read" },
+  { "id": 2, "title": "Ajvar", "author": "Mama", "status": "reading" },
+  { "id": 3, "title": "Sarma", "author": "Baba", "status": "want" },
+  { "id": 4, "title": "Pastrmajlija", "author": "Dedo", "status": "want" },
+  { "id": 5, "title": "Shopska salata", "author": "Tato", "status": "read" }
+]
