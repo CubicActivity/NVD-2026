@@ -1,0 +1,8 @@
+[
+  { "id": "coldplay", "artist": "Coldplay", "city": "London", "status": "attended" },
+  { "id": "arctic-monkeys", "artist": "Arctic Monkeys", "city": "Berlin", "status": "booked" },
+  { "id": "radiohead", "artist": "Radiohead", "city": "Paris", "status": "wishlist" },
+  { "id": "billie-eilish", "artist": "Billie Eilish", "city": "Vienna", "status": "booked" },
+  { "id": "dua-lipa", "artist": "Dua Lipa", "city": "Belgrade", "status": "wishlist" },
+  { "id": "massive-attack", "artist": "Massive Attack", "city": "Bristol", "status": "wishlist" }
+]
